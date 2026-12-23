@@ -148,6 +148,11 @@ fn version_resource_identifies_the_product_and_repository_metadata() {
     // VERSIONINFO consists of aligned UTF-16 keys/values and a fixed structure.
     let words: Vec<u16> = version.chunks_exact(2).map(|b| u16_at(b, 0)).collect();
     let text = String::from_utf16_lossy(&words);
+    // Company and copyright come from the package authors: a name, no address.
+    assert!(
+        !text.contains('@'),
+        "version resource holds an email address"
+    );
     for (key, value) in [
         ("ProductName", "ALAS"),
         ("FileDescription", "ALAS"),
