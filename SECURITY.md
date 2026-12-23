@@ -9,9 +9,9 @@ Older releases are not patched; upgrade to the latest release.
 
 Please do not open a public issue for a security problem.
 
-Use GitHub private vulnerability reporting: on the repository page choose
-Security, then "Report a vulnerability". If that is unavailable, email
-marcos.quiroga.rodriguez@gmail.com with "ALAS security" in the subject.
+Use [GitHub private vulnerability reporting](https://github.com/MarcosQuirogaR/ALAS/security/advisories/new):
+on the repository page choose Security, then "Report a vulnerability". The
+report stays private.
 
 Include the affected version, how to reproduce the problem, and what an
 attacker could do with it. You should receive an acknowledgement within seven
