@@ -10,6 +10,9 @@ name: Workspace gate
 #                           policy check, plus a Linux cache seed for the PR tier
 #   nightly + dispatch      the same full gate, then the nightly tier
 #                           (`*_nightly` tests) on ubuntu
+# The Linux jobs that build and test run on ubuntu-24.04, not ubuntu-latest: the
+# bit-for-bit pins of the geometry tests belong to its C library, and a newer
+# one rounds some functions differently in the last digit.
 # Tags are not gated here: a release tag sits on a commit that already passed
 # the push gate on main. Other branches are gated through their pull request.
 #
@@ -115,7 +118,7 @@ jobs:
     name: Quick gate - lint (checks, rustfmt, clippy)
     needs: changes
     if: github.event_name == 'pull_request' && needs.changes.outputs.code == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
       - name: Check out source
@@ -135,7 +138,7 @@ jobs:
       - name: Cache the dependency build
         uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6
         with:
-          prefix-key: quick-v1
+          prefix-key: quick-ubuntu-24.04-v1
           shared-key: lint
           save-if: ${{ github.ref == 'refs/heads/main' }}
       - name: Lint the packages the change affects
@@ -150,7 +153,7 @@ jobs:
     name: Quick gate - tests (nextest default profile)
     needs: changes
     if: github.event_name == 'pull_request' && needs.changes.outputs.code == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
       - name: Check out source
@@ -166,7 +169,7 @@ jobs:
       - name: Cache the dependency build
         uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6
         with:
-          prefix-key: quick-v1
+          prefix-key: quick-ubuntu-24.04-v1
           shared-key: tests
           save-if: ${{ github.ref == 'refs/heads/main' }}
       - name: Install cargo-nextest for the test tiers
@@ -215,7 +218,7 @@ jobs:
     name: Seed the quick gate caches (${{ matrix.part }})
     needs: changes
     if: github.event_name != 'pull_request' && needs.changes.outputs.code == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 60
     strategy:
       fail-fast: false
@@ -233,7 +236,7 @@ jobs:
       - name: Cache the dependency build
         uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6
         with:
-          prefix-key: quick-v1
+          prefix-key: quick-ubuntu-24.04-v1
           shared-key: ${{ matrix.part }}
       - name: Install cargo-nextest
         if: matrix.part == 'tests'
@@ -289,7 +292,7 @@ jobs:
     name: Nightly tier (ubuntu)
     needs: changes
     if: (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && needs.changes.outputs.code == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 120
     steps:
       - name: Check out source
@@ -303,7 +306,7 @@ jobs:
       - name: Cache the dependency build
         uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6
         with:
-          prefix-key: quick-v1
+          prefix-key: quick-ubuntu-24.04-v1
           shared-key: tests
           save-if: "false"
       - name: Install cargo-nextest for the test tiers
