@@ -6,7 +6,7 @@ members = ["crates/*", "xtask"]
 version = "1.4.1"
 edition = "2021"
 license = "AGPL-3.0-or-later"
-authors = ["Marcos Quiroga Rodriguez <295418346+MarcosQuirogaR@users.noreply.github.com>"]
+authors = ["Marcos Quiroga Rodriguez"]
 rust-version = "1.85"
 
 # Dependencies are declared here once so every crate resolves the same version.
